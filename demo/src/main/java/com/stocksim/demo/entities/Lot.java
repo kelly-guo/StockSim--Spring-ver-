@@ -1,0 +1,12 @@
+package com.stocksim.demo.entities;
+
+public class Lot {
+    public int qty;
+    public double price;
+    public Lot(int qty, double price) {
+        this.qty = qty;
+        this.price = price;
+    }
+    
+    
+}
