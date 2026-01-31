@@ -1,4 +1,8 @@
 package com.stocksim.demo.entities;
+
+import jakarta.persistence.Entity;
+
+@Entity
 public class Order {
     String username;
     String symbol;

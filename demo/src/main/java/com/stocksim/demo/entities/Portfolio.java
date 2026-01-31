@@ -3,6 +3,8 @@ package com.stocksim.demo.entities;
 import java.util.HashMap;
 import java.util.Map;
 
+import jakarta.persistence.Entity;
+@Entity
 public class Portfolio {
     double cash;
     Map<String,Integer> holdings;
@@ -25,14 +27,6 @@ public class Portfolio {
 
     public void removeShares(String symbol, int qty){
             holdings.put(symbol, holdings.get(symbol)-qty);
-    }
-
-    public double getTotalValue(Market market){
-        double total = 0;
-        for (Map.Entry<String, Integer> stock : holdings.entrySet()) {
-        total=market.getStock(stock.getKey()).getPrice()*stock.getValue();    
-        }
-        return total;  
     }
 
     public double getCash() {

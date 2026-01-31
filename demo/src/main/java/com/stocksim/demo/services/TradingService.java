@@ -2,6 +2,8 @@ package com.stocksim.demo.services;
 
 import java.time.LocalDateTime;
 
+import org.springframework.stereotype.Service;
+
 import com.stocksim.demo.entities.OrderType;
 import com.stocksim.demo.entities.Portfolio;
 import com.stocksim.demo.entities.Stock;
@@ -11,6 +13,7 @@ import com.stocksim.demo.repos.StockRepo;
 import com.stocksim.demo.repos.TransactionRepo;
 import com.stocksim.demo.repos.UserRepo;
 
+@Service
 public class TradingService {
     private StockRepo stockRepo;
     private UserRepo userRepo;

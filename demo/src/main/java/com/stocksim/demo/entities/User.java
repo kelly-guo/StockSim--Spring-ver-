@@ -2,8 +2,16 @@ package com.stocksim.demo.entities;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+
+@Entity
 public class User {
+    @OneToOne(cascade = CascadeType.ALL)
     Portfolio portfolio;
+    @Id
     String username;
     List<Transaction>history;
     public User(Portfolio portfolio, String username, List<Transaction> history) {

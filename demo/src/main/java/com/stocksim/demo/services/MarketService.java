@@ -1,9 +1,12 @@
 package com.stocksim.demo.services;
 import java.util.Map;
 
+import org.springframework.stereotype.Service;
+
 import com.stocksim.demo.entities.Stock;
 import com.stocksim.demo.repos.StockRepo;
 
+@Service
 public class MarketService {
     StockRepo stockRepo;
 

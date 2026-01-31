@@ -1,5 +1,11 @@
 package com.stocksim.demo.entities;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Stock {
+    @Id
     String name;
     double price;
     boolean isVolatile;

@@ -2,6 +2,11 @@ package com.stocksim.demo.entities;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+@Entity
 public class Transaction {
     String username;
     String ticker;
@@ -9,6 +14,8 @@ public class Transaction {
     double price;
     OrderType orderType;
     LocalDateTime time;
+    @Id 
+    @GeneratedValue
     long id;
     static long nextId = 1;
     public Transaction(String username, String ticker, int qty, double price, OrderType orderType, LocalDateTime time) {

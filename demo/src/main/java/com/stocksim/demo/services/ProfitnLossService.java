@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 
+import org.springframework.stereotype.Service;
+
 import com.stocksim.demo.entities.Lot;
 import com.stocksim.demo.entities.OrderType;
 import com.stocksim.demo.entities.Transaction;
@@ -15,6 +17,7 @@ import com.stocksim.demo.repos.StockRepo;
 import com.stocksim.demo.repos.TransactionRepo;
 import com.stocksim.demo.repos.UserRepo;
 
+@Service
 public class ProfitnLossService {
     UserRepo userRepo;
     TransactionRepo transactionRepo;

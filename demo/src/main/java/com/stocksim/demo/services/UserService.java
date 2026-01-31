@@ -1,8 +1,11 @@
 package com.stocksim.demo.services;
 
+import org.springframework.stereotype.Service;
+
 import com.stocksim.demo.entities.User;
 import com.stocksim.demo.repos.UserRepo;
 
+@Service
 public class UserService {
     UserRepo userRepo;
 

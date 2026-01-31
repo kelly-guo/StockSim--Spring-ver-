@@ -1,5 +1,6 @@
 package com.stocksim.demo.controllers;
 
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.stocksim.demo.services.ProfitnLossService;
@@ -12,10 +13,11 @@ public class ProfitNLossController {
         this.profitnLossService = profitnLossService;
     }
     
+    @GetMapping("/getrealized")
     public double getRealized(String username){
         return profitnLossService.getRealizedProfitLoss(username);
     }
-
+    @GetMapping("/getunrealized")
     public double getUnrealized(String username){
         return profitnLossService.getUnrealizedProfits(username);
     }
