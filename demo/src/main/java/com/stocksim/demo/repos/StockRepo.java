@@ -1,22 +1,9 @@
 package com.stocksim.demo.repos;
 
-import java.util.Map.Entry;
-import java.util.Set;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.stocksim.demo.entities.Stock;
 
-public interface StockRepo {
-
-    public void add(Stock stock);
-
-    public Stock get(String ticker);
-
-    public boolean exists(String ticker);
-
-    public Set<Entry<String,Stock>> getAll();
-
-
-
-
+public interface StockRepo extends JpaRepository<Stock, String>{
     
 }

@@ -3,6 +3,8 @@ package com.stocksim.demo.entities;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
@@ -12,6 +14,7 @@ public class Transaction {
     String ticker;
     int qty;
     double price;
+    @Enumerated(EnumType.STRING)
     OrderType orderType;
     LocalDateTime time;
     @Id 

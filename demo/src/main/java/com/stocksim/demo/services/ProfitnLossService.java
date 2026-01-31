@@ -85,7 +85,7 @@ public class ProfitnLossService {
         }
         for (Map.Entry<String, Queue<Lot>> entry : holdings.entrySet()) {
             String ticker = entry.getKey();
-            double currentPrice = stockRepo.get(ticker).getPrice();
+            double currentPrice = stockRepo.findById(ticker).getPrice();
             for (Lot lot : entry.getValue()) {
                 unrealizedPnL += lot.qty * (currentPrice - lot.price);
             }

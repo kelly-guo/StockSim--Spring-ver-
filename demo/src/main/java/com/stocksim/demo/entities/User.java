@@ -3,6 +3,7 @@ package com.stocksim.demo.entities;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
@@ -12,6 +13,7 @@ public class User {
     @OneToOne(cascade = CascadeType.ALL)
     Portfolio portfolio;
     @Id
+    @Column(unique = true)
     String username;
     List<Transaction>history;
     public User(Portfolio portfolio, String username, List<Transaction> history) {

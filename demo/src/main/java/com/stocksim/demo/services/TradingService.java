@@ -39,8 +39,8 @@ public class TradingService {
             user.getPortfolio().addShares(ticker, qty);
             Transaction transaction = new Transaction(username, ticker, qty, price * qty, OrderType.BUY,
                     LocalDateTime.now());
-            transactionRepo.set(transaction);
-            userRepo.add(user);
+            transactionRepo.save(transaction);
+            userRepo.save(user);
         } else {
             throw new IllegalStateException("Insufficient funds");
         }
@@ -50,17 +50,18 @@ public class TradingService {
         if (qty <= 0)
             throw new IllegalStateException("Positive quantity needed!");
         ;
-        User user = userRepo.get(username);
-        Stock stock = stockRepo.get(ticker);
+        User user = userRepo.findById(username)
+        .orElseThrow(() -> new RuntimeException("User not found"));
+        Stock stock = stockRepo.findById(ticker).orElseThrow(() -> new RuntimeException("Stock not found"));;
         double totalValue = stock.getPrice() * qty;
         Portfolio portfolio = user.getPortfolio();
         if (portfolio.hasStocks(ticker, qty)) {
             portfolio.removeShares(ticker, qty);
             portfolio.setCash(portfolio.getCash() + totalValue);
-            userRepo.add(user);
+            userRepo.save(user);
             Transaction transaction = new Transaction(username, ticker, qty, totalValue, OrderType.SELL,
                     LocalDateTime.now());
-            transactionRepo.set(transaction);
+            transactionRepo.save(transaction);
         } else {
             throw new IllegalStateException("Insufficient funds");
         }
