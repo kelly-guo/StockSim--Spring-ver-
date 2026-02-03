@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import com.stocksim.demo.entities.Lot;
 import com.stocksim.demo.entities.OrderType;
+import com.stocksim.demo.entities.Stock;
 import com.stocksim.demo.entities.Transaction;
 import com.stocksim.demo.entities.User;
 import com.stocksim.demo.repos.StockRepo;
@@ -32,7 +33,7 @@ public class ProfitnLossService {
     public double getRealizedProfitLoss(String username) {
         Map<String, Queue<Lot>> holdings = new HashMap<>();
         double realizedPnL = 0;
-        User user = userRepo.get(username);
+        User user = userRepo.findById(username).orElseThrow(() -> new RuntimeException("User not found"));
         List<Transaction> list = transactionRepo.getByUser(username);
         list.sort(Comparator.comparing(Transaction::getTime));
         for (Transaction tr : list) {
@@ -61,7 +62,7 @@ public class ProfitnLossService {
     public double getUnrealizedProfits(String username) {
         Map<String, Queue<Lot>> holdings = new HashMap<>();
         double unrealizedPnL = 0;
-        User user = userRepo.get(username);
+        User user = userRepo.findById(username).orElseThrow(() -> new RuntimeException("User not found"));
         List<Transaction> list = transactionRepo.getByUser(username);
         list.sort(Comparator.comparing(Transaction::getTime));
         for (Transaction tr : list) {
@@ -85,7 +86,8 @@ public class ProfitnLossService {
         }
         for (Map.Entry<String, Queue<Lot>> entry : holdings.entrySet()) {
             String ticker = entry.getKey();
-            double currentPrice = stockRepo.findById(ticker).getPrice();
+            Stock stock = stockRepo.findById(ticker).orElseThrow(() -> new RuntimeException("User not found"));
+            double currentPrice = stock.getPrice();
             for (Lot lot : entry.getValue()) {
                 unrealizedPnL += lot.qty * (currentPrice - lot.price);
             }

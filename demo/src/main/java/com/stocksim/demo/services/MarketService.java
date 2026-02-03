@@ -1,6 +1,4 @@
 package com.stocksim.demo.services;
-import java.util.Map;
-
 import org.springframework.stereotype.Service;
 
 import com.stocksim.demo.entities.Stock;
@@ -25,9 +23,8 @@ public class MarketService {
     }
 
     public void tick(){
-        for (Map.Entry<String, Stock> stock : stockRepo.getAll()) {
-            Stock s = stock.getValue();
-            applyPriceChange(s);
+        for (Stock stock : stockRepo.findAll()) {
+            applyPriceChange(stock);
         }
     }
     

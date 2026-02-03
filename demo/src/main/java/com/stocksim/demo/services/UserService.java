@@ -2,6 +2,7 @@ package com.stocksim.demo.services;
 
 import org.springframework.stereotype.Service;
 
+import com.stocksim.demo.entities.Portfolio;
 import com.stocksim.demo.entities.User;
 import com.stocksim.demo.repos.UserRepo;
 
@@ -14,11 +15,11 @@ public class UserService {
     }
 
     public void create(String username, double initalCash) {
-        if (userRepo.exists(username)) {
+        if (userRepo.existsById(username)) {
             throw new IllegalStateException("Username already exists!");
         } else {
             User user = new User(username, initalCash);
-            userRepo.add(user);
+            userRepo.save(user);
         }
     }
 
@@ -26,17 +27,22 @@ public class UserService {
         if (amount <= 0)
             throw new IllegalStateException("Positive quantity needed!");
         ;
-        User user = userRepo.get(username);
+        User user = userRepo.findById(username).orElseThrow(() -> new RuntimeException("User not found"));
         if (user == null)
             throw new IllegalStateException("User does not exist!");
         ;
         user.getPortfolio().addCash(amount);
-        userRepo.add(user);
+        userRepo.save(user);
 
     }
 
     public User getUser(String username) {
-        return userRepo.get(username);
+        return userRepo.findById(username).orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    public Portfolio getPortfolio(String username){
+        User user = userRepo.findById(username).orElseThrow(() -> new RuntimeException("User not found"));
+        return user.getPortfolio();
     }
 
 }

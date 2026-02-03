@@ -6,7 +6,7 @@ import com.stocksim.demo.entities.Portfolio;
 import com.stocksim.demo.entities.Transaction;
 
 public class UserSummary {
-     Portfolio portfolio;
+    Portfolio portfolio;
     String username;
     List<Transaction>history;
     

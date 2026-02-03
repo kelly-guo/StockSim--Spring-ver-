@@ -29,9 +29,9 @@ public class TradingService {
         if (qty <= 0)
             throw new IllegalStateException("Positive quantity needed!");
         ;
-        User user = userRepo.get(username);
+        User user = userRepo.findById(username).orElseThrow(() -> new RuntimeException("User not found"));
         double balance = user.getPortfolio().getCash();
-        Stock stock = stockRepo.get(ticker);
+        Stock stock = stockRepo.findById(ticker).orElseThrow(() -> new RuntimeException("Stock not found"));
         double price = stock.getPrice();
         if (balance >= price * qty) {
             balance -= price * qty;
